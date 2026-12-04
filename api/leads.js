@@ -1,3 +1,4 @@
+import { attribution, send } from '../lib/central-leads.js';
 import { sign } from 'node:crypto';
 
 const spreadsheet = '1vQjPZYVQzmSE6hioUMBgkbcfw8RC4xARn47ctHAqlSE';
@@ -76,6 +77,7 @@ export default async function handler(req,res) {
   }
   try {
     await saveRow([new Date().toISOString(),name,phone,email,role,'',...fields.map((key)=>value(data[key],200)),id,school,schoolType,aiPriority]);
+    if (process.env.CENTRAL_LEADS_URL) await send({lp_id:'avaliacao',submission_id:id,nome:name,email,instituicao:school,cargo:role,whatsapp:phone,...attribution(data)});
     return res.status(201).json({ok:true});
   } catch (error) {
     console.error('Lead persistence failed', error.message);
