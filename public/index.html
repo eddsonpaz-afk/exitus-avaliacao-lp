@@ -71,6 +71,18 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 fbq('init', '4608229276105579');
 fbq('track', 'PageView');
 </script>
+<script>
+const trackedLeadIds = new Set();
+function trackConfirmedLead(id) {
+  if (trackedLeadIds.has(id) || typeof window.fbq !== 'function') return;
+  try {
+    window.fbq('track', 'Lead');
+    trackedLeadIds.add(id);
+  } catch (error) {
+    console.warn('Pixel indisponível para registrar Lead');
+  }
+}
+</script>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none"
@@ -154,6 +166,7 @@ form.addEventListener('submit', async (event) => {
       const result = await response.json().catch(() => ({}));
       throw new Error(result.message || 'Não conseguimos enviar. Tente novamente.');
     }
+    trackConfirmedLead(submissionId);
     form.hidden = true;
     form.nextElementSibling.hidden = true;
     success.hidden = false;
