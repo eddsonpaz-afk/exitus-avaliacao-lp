@@ -61,6 +61,20 @@ footer{padding:24px 0;font-size:14px;color:var(--muted);background:var(--branco)
 @media(max-width:790px){.steps{grid-template-columns:1fr}.faixa .wrap{padding-block:72px}.faixa{margin-bottom:44px}}</style>
 <!-- Meta Pixel Code -->
 <script>
+(()=>{
+const key='exitus.cookies.v1';
+let loaded=false,allowed=false;
+function read(){try{const v=JSON.parse(localStorage.getItem(key));if(v&&v.until>Date.now()&&typeof v.ads==='boolean')return v.ads}catch{}return null}
+function apply(ads){
+ allowed=ads===true;
+ if(!allowed){
+ if(loaded)window.fbq('consent','revoke');
+ for(const name of ['_fbp','_fbc'])for(const domain of ['', '; Domain='+location.hostname])try{document.cookie=name+'=; Max-Age=0; Path=/'+domain}catch{}
+ return;
+ }
+ if(loaded){window.fbq('consent','grant');return}
+ loaded=true;
+
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -71,6 +85,25 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '4608229276105579');
 fbq('track', 'PageView');
+
+}
+apply(read());
+document.addEventListener('DOMContentLoaded',()=>{
+const host=document.createElement('div');host.id='exitus-privacy';document.body.append(host);
+const root=host.attachShadow({mode:'open'});
+root.innerHTML=`<style>
+:host{all:initial}*{box-sizing:border-box}section,#open{position:fixed;z-index:2147483646;left:14px;bottom:calc(12px + env(safe-area-inset-bottom));background:white;color:#142956;border:1px solid #cedbf0;box-shadow:0 6px 30px #10265726;font:15px/1.45 system-ui,sans-serif}
+section{padding:18px;width:min(470px,100vw - 28px);border-radius:18px;max-height:75vh;overflow:auto}strong{font-size:18px}p{margin:8px 0 14px}div{display:flex;gap:9px}button{cursor:pointer;border-radius:24px;font:600 14px system-ui;background:#2347ac;border:1px solid #2347ac;color:white;padding:11px 8px;flex:1}button:hover{filter:brightness(.9)}#open{font-size:12px;padding:7px 12px}button:focus-visible{outline:3px solid #ee9300;outline-offset:2px}details{margin-bottom:14px;font-size:14px}summary{cursor:pointer;text-decoration:underline}@media print{section,#open{display:none}}
+</style><button id="open" hidden>Cookies</button><section aria-label="Preferências de cookies" hidden><strong>Você escolhe os cookies</strong><p>Com sua autorização, usamos o Pixel da Meta para medir visitas e cadastros e personalizar anúncios. Você pode recusar e continuar usando o site.</p><details><summary>Como funciona</summary>Guardamos sua escolha neste navegador por 180 dias para este site. Os cookies de publicidade (_fbp e _fbc) ajudam a Meta a associar visitas e cadastros a anúncios. Você pode mudar sua escolha no botão Cookies.</details><div><button id="no">Recusar</button><button id="yes">Aceitar</button></div></section>`;
+const el=s=>root.querySelector(s),panel=el('section'),open=el('#open');
+function show(on){panel.hidden=!on;open.hidden=on}
+function save(ads){try{localStorage.setItem(key,JSON.stringify({ads,until:Date.now()+15552000000}))}catch{}apply(ads);show(false);open.focus({preventScroll:true})}
+el('#yes').onclick=()=>save(true);el('#no').onclick=()=>save(false);
+open.onclick=()=>{show(true);el(allowed?'#yes':'#no').focus({preventScroll:true})};
+show(read()===null);
+window.addEventListener('storage',e=>{if(e.key===key||!e.key){apply(read());show(read()===null)}});
+});
+})();
 </script>
 <script>
 const trackedLeadIds = new Set();
@@ -86,9 +119,7 @@ function trackConfirmedLead(id) {
 </script>
 </head>
 <body>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=4608229276105579&ev=PageView&noscript=1"
-/></noscript>
+
 <!-- End Meta Pixel Code -->
 
 <header><nav class="wrap" aria-label="Navegação principal"><a class="brand" href="/"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+CjxzdmcgaWQ9IkxheWVyXzEiIGRhdGEtbmFtZT0iTGF5ZXIgMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSI0NTUgODU4IDExMTUgMzAwIj4KICA8ZGVmcz48c3R5bGU+LmNscy0xe2ZpbGw6IzFFMjA0Njt9PC9zdHlsZT48L2RlZnM+CiAgPGc+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Im02ODEuMzksOTIwLjI2aC0xMy4zNmwtLjUyLTIuNjljLS4yOS0xLjQ4LS41NC0yLjk0LS44MS00LjQtLjU0LTMuMDEtMS4wNi01Ljg0LTEuNzQtOC42NS00Ljg0LTE5LjcxLTE2LjUxLTI4Ljk5LTM2Ljc1LTI5LjE5LTcuMzktLjA4LTUyLjg3LS4xMS02Mi42OC0uMTEtNS43MywwLTExLjQ2LjAxLTE3LjE5LjAyLTUuNzMuMDEtMTEuNDYuMDItMTcuMi4wMmgtMTguMzhsOTUuNTcsMTM3LjEzLTEyNi4yMiwxMzMuMjYtMzAuODktLjE4YzM0LjM3LTM2LjM1LDkwLjgyLTk3LjU0LDExNi4yNC0xMjcuNjUtMjMuMTktMjkuMDYtMTA5Ljg4LTE1NS4xMS0xMTAuOTEtMTU5LjQ1bC0uOTgtNC4xMWgyMTkuODJsNi4wMSw2NS45OFoiPjwvcGF0aD4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0ibTY2OC4wMiwxMDcyLjU3bC0xLjQ5LDMuNjRjLTEuNTEsMy43LTIuOTMsNy4yLTQuNSwxMC42NC01Ljg0LDEyLjc3LTE0LjM4LDIwLjA0LTI2LjExLDIyLjI1LTYuNjksMS4yNS0xMy4xOCwxLjkxLTE5LjMsMS45NS0xMi40Ny4wOS0yNS42OS4xMy00Mi44NS4xMy03LjkyLDAtMzEuMDgsMC0zOS0uMDJoLTEuNTZzLTI4Ljc0LDM0LjUtMjguNzQsMzQuNWg3LjExYzQ1LjksMCwxMDcuMDEsMCwxNTIuODkuMDRoLjA0YzMuNTQsMCw1LjYxLTEuODEsNi4xNi01LjM3LDEuNTgtMTAuMjMsMy4yNi0yMC42Myw0Ljg4LTMwLjY4LjgtNC45NywxLjYtOS45MywyLjM5LTE0LjkuNzQtNC42NCwxLjQ2LTkuMjgsMi4xOC0xMy45N2wxLjI3LTguMjFoLTEzLjM3WiI+PC9wYXRoPgogIDwvZz4KICA8Zz4KICAgIDxnPgogICAgICA8cG9seWdvbiBjbGFzcz0iY2xzLTEiIHBvaW50cz0iMTAzNi4xOCA5ODcuMzIgMTAzNi4xOCAxMDE2LjczIDEwNTcuNjggMTAxNi43MyAxMDU3LjY4IDExNDAuOTEgMTA5NyAxMTQwLjkxIDEwOTcgMTAxNi43MyAxMDk3IDk4Ny4zMiAxMDU3LjY4IDk4Ny4zMiAxMDM2LjE4IDk4Ny4zMiI+PC9wb2x5Z29uPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Im0xMDcyLjExLDk2OC45M2M3LjczLDAsMTMuMzktMi4wMiwxNi45Ny02LjA4LDMuNTgtNC4wNSw1LjM4LTkuMTksNS4zOC0xNS40MnMtMS44LTExLjMxLTUuMzgtMTUuMjhjLTMuNTktMy45Ni05LjI0LTUuOTQtMTYuOTctNS45NHMtMTMuNDQsMS45OC0xNy4xMSw1Ljk0Yy0zLjY4LDMuOTYtNS41Miw5LjA1LTUuNTIsMTUuMjhzMS44NCwxMS4zNiw1LjUyLDE1LjQyYzMuNjgsNC4wNiw5LjM4LDYuMDgsMTcuMTEsNi4wOFoiPjwvcGF0aD4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJtMTE3Ny45OSw5NDQuMDRoLTM2Ljc4bC0uMDksNDMuMjhoLTI0LjUydjI4Ljg1aDI0LjQ2bC0uMTQsNjcuMDRjMCwxNC45LDIuMjYsMjYuNzMsNi43OSwzNS41LDQuNTMsOC43NywxMS4zNiwxNC45OSwyMC41MSwxOC42Nyw5LjE1LDMuNjgsMjAuNzksNS41MiwzNC45NCw1LjUyaDIyLjA2di0zMy42NmgtMjQuMDRjLTcuNTQsMC0xMy4zNC0yLjAyLTE3LjQtNi4wOC00LjA2LTQuMDUtNi4wOC05Ljg1LTYuMDgtMTcuNGwuMTQtNjkuNTloNDcuMzh2LTI4Ljg1aC00Ny4zMmwuMDktNDMuMjhaIj48L3BhdGg+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0ibTEzNDYuODksMTA3Ny44M2MwLDEwLTIuODgsMTcuOTItOC42MywyMy43Ni01Ljc2LDUuODUtMTMuMTUsOC43Ny0yMi4yMSw4Ljc3cy0xNi4yMi0yLjc4LTIxLjUtOC4zNGMtNS4yOC01LjU2LTcuOTItMTMuMDYtNy45Mi0yMi40OXYtOTIuNWgtMzkuMzJ2ODkuMWMwLDIzLjAxLDQuODUsNDAuMzYsMTQuNTcsNTIuMDUsOS43MSwxMS42OSwyMy40MywxNy41NCw0MS4xNiwxNy41NGgxLjdjMTEuODgsMCwyMS43OC0yLjY0LDI5LjctNy45Miw3LjkyLTUuMjgsMTMuODYtMTMuMSwxNy44Mi0yMy40OCwxLjEtMi44OSwyLjAzLTUuOTksMi44My05LjI3djM1Ljg2aDMxLjEydi0xNTMuODhoLTM5LjMydjkwLjhaIj48L3BhdGg+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0ibTE1MzMuMzgsMTA2Mi44NGMtMTAuMjgtOC4xMS0yNC40Ny0xMy4xLTQyLjU3LTE0Ljk5bC0xMy41OC0xLjQxYy04LjMtLjk0LTE0LjI4LTIuNzMtMTcuOTYtNS4zNy0zLjY4LTIuNjQtNS41Mi02LjQxLTUuNTItMTEuMzFzMi4yNi05LjI0LDYuNzktMTIuNDVjNC41My0zLjIsMTAuOTMtNC44MSwxOS4yMy00LjgxLDkuMjQsMCwxNi4zMSwxLjg5LDIxLjIyLDUuNjYsNC45LDMuNzgsNy41NCw4LjMsNy45MiwxMy41OGgzNS4zNmMtLjU3LTE2LjAzLTYuNy0yOC4xOS0xOC4zOS0zNi40OS0xMS42OS04LjMtMjYuOTctMTIuNDUtNDUuODMtMTIuNDUtMTIuMDcsMC0yMi43NywxLjg0LTMyLjExLDUuNTItOS4zMywzLjY4LTE2LjY1LDkuMS0yMS45MiwxNi4yNy01LjI4LDcuMTctNy45MiwxNi4wMy03LjkyLDI2LjU5LDAsMTMuMiw0LjYyLDIzLjc2LDEzLjg2LDMxLjY4LDkuMjQsNy45MiwyMi40NCwxMi44MywzOS42LDE0LjcxbDEzLjU4LDEuNDFjMTAuMTguOTUsMTcuNCwyLjkzLDIxLjY0LDUuOTQsNC4yNCwzLjAyLDYuMzcsNy4wNyw2LjM3LDEyLjE2LDAsNS44NS0yLjc5LDEwLjQ2LTguMzQsMTMuODYtNS41NywzLjQtMTMuMDYsNS4wOS0yMi40OSw1LjA5LTExLjMxLDAtMTkuNjEtMi4xNy0yNC44OS02LjUxLTUuMjgtNC4zNC04LjIxLTkuMTQtOC43Ny0xNC40M2gtMzUuMzZjLjU3LDE1Ljg0LDYuODMsMjguMjQsMTguODEsMzcuMiwxMS45Nyw4Ljk1LDI4LjUyLDEzLjQ0LDQ5LjY0LDEzLjQ0LDEzLjU4LDAsMjUuMzYtMi4wOCwzNS4zNi02LjIyLDkuOTktNC4xNSwxNy43Ny05Ljk0LDIzLjM0LTE3LjQsNS41Ni03LjQ1LDguMzQtMTYuMjcsOC4zNC0yNi40NSwwLTEzLjc2LTUuMTQtMjQuNy0xNS40Mi0zMi44MVoiPjwvcGF0aD4KICAgICAgPGc+CiAgICAgICAgPHBvbHlnb24gY2xhc3M9ImNscy0xIiBwb2ludHM9Ijk0OS4yMSAxMDk3LjY1IDk3Ny42MSAxMTQwLjc3IDEwMjEuNDUgMTE0MC43NyA5OTIuMzggMTA5Ny42NSA5NDkuMjEgMTA5Ny42NSI+PC9wb2x5Z29uPgogICAgICAgIDxwb2x5Z29uIGNsYXNzPSJjbHMtMSIgcG9pbnRzPSI5NzkuOTUgOTg3LjYxIDk0OS4wOCAxMDMzLjQxIDkxOC4xMiA5ODcuNDYgODc2LjYyIDk4Ny40NiA5MjcuNzUgMTA2NS4wNiA4NzYuNjIgMTE0MC45MiA5MjAuNDUgMTE0MC45MiAxMDIxLjQ1IDk4Ny42MSA5NzkuOTUgOTg3LjYxIj48L3BvbHlnb24+CiAgICAgIDwvZz4KICAgIDwvZz4KICAgIDxwb2x5Z29uIGNsYXNzPSJjbHMtMSIgcG9pbnRzPSI3NjYuNDIgMTA1Mi45NCA4NDcuMDQgMTA1Mi45NCA4NDcuMDQgMTAxOSA3NjYuNDIgMTAxOSA3NjYuNDIgOTY4LjM2IDg1Mi4xMyA5NjguMzYgODUyLjEzIDkzNC40MiA3NjYuNDIgOTM0LjQyIDc2MC43NyA5MzQuNDIgNzI3LjEgOTM0LjQyIDcyNy4xIDExNDAuOTEgNzYwLjc3IDExNDAuOTEgNzY2LjQyIDExNDAuOTEgODU0LjQgMTE0MC45MSA4NTQuNCAxMTA2Ljk3IDc2Ni40MiAxMTA2Ljk3IDc2Ni40MiAxMDUyLjk0Ij48L3BvbHlnb24+CiAgPC9nPgo8L3N2Zz4=" alt="Exitus" width="1115" height="300"><span>Avaliação</span></a><a class="navcta" href="https://wa.me/5585998260099?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Exitus%20Avalia%C3%A7%C3%A3o.">Solicite uma demonstração</a></nav></header>
