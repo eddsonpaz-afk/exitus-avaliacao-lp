@@ -60,5 +60,22 @@ a:hover { background: #162c75; }
   <p>Nossa equipe entrará em contato pelo telefone ou e-mail informado para combinar a demonstração do Exitus Avaliação.</p>
   <a href="/">Voltar à página inicial</a>
 </main>
+<script>
+  const pages = {
+    'calculadora-matriculas': 'a Calculadora de Matrículas',
+    'diagnostico-matriculas': 'o Diagnóstico de Matrículas',
+    'diagnostico-ia': 'o Diagnóstico de IA',
+    'material-didatico': 'a Calculadora de Material Didático'
+  };
+  const origin = new URLSearchParams(location.search).get('origem');
+  if (Object.hasOwn(pages, origin)) {
+    document.title = 'Obrigado | Exitus';
+    document.querySelector('h1').textContent = 'Obrigado por participar!';
+    document.querySelector('p').textContent = 'Você concluiu ' + pages[origin] + ' da Exitus. Para consultar o resultado novamente, volte à aba anterior.';
+    const link = document.querySelector('main a');
+    link.href = 'https://exitus-' + origin + '.vercel.app/';
+    link.textContent = 'Iniciar novamente';
+  }
+</script>
 </body>
 </html>
