@@ -94,7 +94,7 @@ const root=host.attachShadow({mode:'open'});
 root.innerHTML=`<style>
 :host{all:initial}*{box-sizing:border-box}section,#open{position:fixed;z-index:2147483646;left:14px;bottom:calc(12px + env(safe-area-inset-bottom));background:white;color:#142956;border:1px solid #cedbf0;box-shadow:0 6px 30px #10265726;font:15px/1.45 system-ui,sans-serif}
 section{padding:18px;width:min(470px,100vw - 28px);border-radius:18px;max-height:75vh;overflow:auto}strong{font-size:18px}p{margin:8px 0 14px}div{display:flex;gap:9px}button{cursor:pointer;border-radius:24px;font:600 14px system-ui;background:#2347ac;border:1px solid #2347ac;color:white;padding:11px 8px;flex:1}button:hover{filter:brightness(.9)}#open{font-size:12px;padding:7px 12px}button:focus-visible{outline:3px solid #ee9300;outline-offset:2px}details{margin-bottom:14px;font-size:14px}summary{cursor:pointer;text-decoration:underline}@media print{section,#open{display:none}}
-</style><button id="open" hidden>Cookies</button><section aria-label="Preferências de cookies" hidden><strong>Você escolhe os cookies</strong><p>Com sua autorização, usamos o Pixel da Meta para medir visitas e cadastros e personalizar anúncios. Você pode recusar e continuar usando o site.</p><details><summary>Como funciona</summary>Guardamos sua escolha neste navegador por 180 dias para este site. Os cookies de publicidade (_fbp e _fbc) ajudam a Meta a associar visitas e cadastros a anúncios. Você pode mudar sua escolha no botão Cookies.</details><div><button id="no">Recusar</button><button id="yes">Aceitar</button></div></section>`;
+</style><button id="open" hidden>Cookies</button><section aria-label="Preferências de cookies" hidden><strong>Você escolhe os cookies</strong><p>Com sua autorização, usamos o Pixel da Meta para medir visitas e cadastros e personalizar anúncios. Você pode recusar e continuar usando o site. <a href="https://exitus-avaliacao-lp.vercel.app/privacidade/" target="_blank" rel="noopener noreferrer" style="color:#1945ac;text-decoration:underline">Política de Privacidade</a></p><details><summary>Como funciona</summary>Guardamos sua escolha neste navegador por 180 dias para este site. Os cookies de publicidade (_fbp e _fbc) ajudam a Meta a associar visitas e cadastros a anúncios. Você pode mudar sua escolha no botão Cookies.</details><div><button id="no">Recusar</button><button id="yes">Aceitar</button></div></section>`;
 const el=s=>root.querySelector(s),panel=el('section'),open=el('#open');
 function show(on){panel.hidden=!on;open.hidden=on}
 function save(ads){try{localStorage.setItem(key,JSON.stringify({ads,until:Date.now()+15552000000}))}catch{}apply(ads);show(false);open.focus({preventScroll:true})}
@@ -140,7 +140,7 @@ function trackConfirmedLead(id) {
 <p class="status" id="status" role="alert"></p>
 <button type="submit">Enviar meus dados</button>
 </form>
-<p class="notice">Usamos seus dados para responder à solicitação. <a href="/privacidade">Como tratamos seus dados</a>.</p>
+<p class="notice">Usamos seus dados para responder à solicitação. <a href="https://exitus-avaliacao-lp.vercel.app/privacidade/" target="_blank" rel="noopener noreferrer" style="color:#1945ac;text-decoration:underline">Política de Privacidade</a>.</p>
 
 
 </section></div><button type="button" class="hero-video-toggle" hidden>Pausar vídeo de fundo</button></section>
