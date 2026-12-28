@@ -147,7 +147,7 @@ main{overflow:hidden;overflow:clip}
 /* Etapas: título à esquerda, demonstração animada à direita */
 .etapas-topo{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(32px,5vw,64px);align-items:center;margin-bottom:64px}
 .content .etapas-topo h2{font-size:clamp(44px,6.5vw,82px);font-weight:800;line-height:1.02;margin:16px 0 0}
-.demo{position:relative;width:100%;max-width:420px;aspect-ratio:940/1080;margin:0;justify-self:end}
+.demo{position:relative;width:100%;max-width:420px;margin:0;justify-self:end}
 
 /* Entrada dos elementos ao rolar a página */
 .linha{display:block;text-wrap:balance}
@@ -338,8 +338,8 @@ function trackConfirmedLead(id) {
 <svg class="blob b-motion" viewBox="1630 406 816 1063" aria-hidden="true" focusable="false"><use href="#blob-b" fill="url(#g-azul)"/></svg><svg class="blob b-etapas" viewBox="39 39 816 1409" aria-hidden="true" focusable="false"><use href="#blob-a" fill="url(#g-azul)"/></svg>
 <div class="etapas-topo">
 <div><p class="tag" data-surge="">Da elaboração ao resultado</p><h2 id="processo"><span class="linha" data-surge="" style="--d:80ms">Todo o ciclo</span> <span class="linha" data-surge="" style="--d:180ms">avaliativo,</span> <span class="destaque" data-surge="pop" style="--d:420ms">em um só lugar</span></h2></div>
-<figure class="demo" data-surge="lado" style="--d:160ms" aria-label="Demonstração do Exitus Avaliação: o professor escolhe as questões, o Exitus sugere a diagramação, e o professor muda a ordem, troca as colunas, prepara a impressão e revisa a prova.">
-<video src="/videos/prova-exitus.mp4" poster="/videos/prova-exitus.webp" width="1840" height="2160" muted loop playsinline controls preload="none" aria-label="Demonstração da montagem e revisão de uma prova no Exitus Avaliação"></video>
+<figure class="demo" aria-label="Demonstração do Exitus Avaliação: o professor escolhe as questões, o Exitus sugere a diagramação, e o professor muda a ordem, troca as colunas, prepara a impressão e revisa a prova.">
+<video src="/videos/prova-exitus.mp4" poster="/videos/prova-exitus.webp" width="1840" height="2160" muted loop playsinline controls preload="metadata" aria-label="Demonstração da montagem e revisão de uma prova no Exitus Avaliação"></video>
 </figure>
 </div>
 <div class="steps">
@@ -488,5 +488,31 @@ form.addEventListener('submit', async (event) => {
 });
 </script>
 <a class="whatsapp-float" href="https://wa.me/5585998260099?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20uma%20demonstra%C3%A7%C3%A3o%20do%20Exitus%20Avalia%C3%A7%C3%A3o." aria-label="Fale com o Exitus no WhatsApp" title="Fale com o Exitus no WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.8a9 9 0 0 1-13.5 7.8L3 21l1.4-4.3A9 9 0 1 1 21 11.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 7.5c.3-.2.6-.1.8.3l.8 1.7c.1.3 0 .5-.2.8l-.6.6c.7 1.4 1.7 2.4 3.1 3.1l.7-.8c.2-.2.5-.3.8-.1l1.7.8c.4.2.5.4.4.8-.2 1-1 1.7-2.1 1.6-3.1-.3-6.5-3.5-6.9-6.6-.1-1 .6-1.9 1.5-2.2Z" fill="currentColor"/></svg></a>
+<script>
+(() => {
+  const demoVideo = document.querySelector('.demo video');
+  if (!demoVideo || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const startVideo = () => {
+    demoVideo.muted = true;
+    demoVideo.play().catch(() => {
+      // Os controles continuam disponíveis se o navegador bloquear a reprodução automática.
+    });
+  };
+
+  if (!('IntersectionObserver' in window)) {
+    startVideo();
+    return;
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      observer.disconnect();
+      startVideo();
+    }
+  }, { threshold: 0.2 });
+  observer.observe(demoVideo);
+})();
+</script>
 </body>
 </html>
